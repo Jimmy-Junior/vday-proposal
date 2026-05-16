@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine ❤️</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff4e8b, #ff9ecf);
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* PLAY MUSIC BUTTON */
+        #playMusicBtn {
+            position: fixed; /* fixes it relative to the viewport */
+            top: 50%;        /* vertically center */
+            left: 50%;       /* horizontally center */
+            transform: translate(-50%, -50%); /* truly center it */
+            padding: 15px 30px;
+            font-size: 22px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #ff4e8b;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: 0.2s ease;
+            z-index: 1000;
+        }
+
+        #playMusicBtn:hover {
+            
+            background: white;
+        }
+
+        /* MAIN CONTAINER (hidden initially) */
+        .container {
+            max-width: 500px;
+            width: 90%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 150px;
+        }
+
+        button.choiceBtn {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn {
+            background: white;
+            color: #ff4e8b;
+            margin-right: 15px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background: #ff1a66;
+            color: white;
+            position: fixed;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: none; 
+        }
+
+        .celebration {
+            display: none;
+            margin-top: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2em;
+        }
+
+        .heart-fall {
+        position: absolute;
+        font-size: 16px;
+        pointer-events: none;
+        animation: fall 1s linear forwards;
+}
+
+    @keyframes fall {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(80px) scale(0.5);
+        }
+    }
+
+    .confetti-heart {
+    position: fixed;
+    top: -30px; /* start just above the screen */
+    font-size: 16px;
+    pointer-events: none;
+    animation: fallConfetti linear forwards;
+    opacity: 0.8;
+    z-index: 999;
+}
+
+@keyframes fallConfetti {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- AUDIO -->
+    <audio id="bgMusic" src="Loves songs.mp3" loop></audio>
+
+    <!-- PLAY BUTTON -->
+    <button id="playMusicBtn">Play Music </button>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h1>Will You Be My Valentine? 💘</h1>
+        <p>Give me a reason to believe in this silly holiday.</p>
+
+        <div class="buttons">
+            <button id="yesBtn" class="choiceBtn">Yes ❤️</button>
+        </div>
+
+        <div class="celebration" id="celebration">
+            Maybe love isn’t so silly after all ✨
+        </div>
+    </div>
+
+    <button id="noBtn" class="choiceBtn">No 😢</button>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const playBtn = document.getElementById("playMusicBtn");
+        const container = document.querySelector(".container");
+        const noBtn = document.getElementById("noBtn");
+
+        // Play music and reveal content
+        playBtn.addEventListener("click", () => {
+            music.volume = 0.5;
+            music.play();
+            playBtn.style.display = "none";
+
+            // Fade in main container
+            container.style.opacity = 1;
+            
+            //Show No Button
+            noBtn.style.display = "block";
+
+            // Position NO button initially
+            noBtn.style.left = "60%";
+            noBtn.style.top = "50%";
+        });
+
+        // YES button
+        document.getElementById("yesBtn").addEventListener("click", () => {
+            document.getElementById("celebration").style.display = "block";
+        });
+
+        // NO button escape logic
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        }
+
+        noBtn.addEventListener("mouseover", moveButton);
+        noBtn.addEventListener("click", moveButton);
+
+        const yesBtn = document.getElementById("yesBtn");
+
+function createFallingHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart-fall");
+    heart.innerText = "💖";
+
+    // position relative to the button
+    const rect = yesBtn.getBoundingClientRect();
+    heart.style.left = Math.random() * rect.width + "px"; // random x inside button
+    heart.style.top = 0;
+
+    yesBtn.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1000); // remove after animation ends
+}
+
+// On hover or click, create multiple hearts
+yesBtn.addEventListener("mouseover", () => {
+    for (let i = 0; i < 5; i++) {
+        setTimeout(createFallingHeart, i * 100);
+    }
+});
+yesBtn.addEventListener("click", () => {
+    for (let i = 0; i < 10; i++) {
+        setTimeout(createFallingHeart, i * 80);
+    }
+});
+
+// Function to create one heart confetti
+function createHeartConfetti() {
+    const heart = document.createElement("div");
+    heart.classList.add("confetti-heart");
+    heart.innerText = "💖";
+
+    // random horizontal position
+    heart.style.left = Math.random() * window.innerWidth + "px";
+
+    // random size
+    const size = Math.random() * 20 + 10; // 10px to 30px
+    heart.style.fontSize = size + "px";
+
+    // random fall duration
+    const duration = Math.random() * 2 + 3; // 3s to 5s
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    // remove after animation
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+// Make hearts fall continuously
+function startHeartConfetti() {
+    const interval = setInterval(createHeartConfetti, 200); // every 0.2s
+    return interval;
+}
+
+// Trigger hearts after clicking "Play Music"
+playBtn.addEventListener("click", () => {
+    music.volume = 0.2;
+    music.play();
+    playBtn.style.display = "none";
+    container.style.opacity = 1;
+    noBtn.style.display = "block";
+    noBtn.style.left = "60%";
+    noBtn.style.top = "50%";
+
+    startHeartConfetti(); // start raining hearts
+});
+
+
+    </script>
+
+</body>
+
+</html>
